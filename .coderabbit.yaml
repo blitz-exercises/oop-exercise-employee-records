@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: "Be concise and focus on critical issues only"
+early_access: false
+enable_free_tier: true
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_placeholder: '@coderabbitai summary'
+  auto_title_placeholder: '@coderabbitai'
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  
+  # Focus reviews on source
+  path_filters:
+    - "src/**"
+  
+  # Reviewer guidance (non-blocking)
+  path_instructions:
+    - path: "src/main/java/**"
+      instructions: |
+        nl.blitz.oop.employee exercise — apply these during review:
+        
+        • Package hygiene
+          - All classes declare: package nl.blitz.oop.employee;
+        
+        • Files / Classes
+          - Ensure files exist:
+              src/main/java/nl/blitz/oop/employee/EmployeeLevel.java
+              src/main/java/nl/blitz/oop/employee/Employee.java
+              src/main/java/nl/blitz/oop/employee/Demo.java
+          - Employee.java declares: public class Employee
+          - EmployeeLevel.java declares: public enum EmployeeLevel
+          - Demo.java declares: public class Demo with public static void main(String[] args)
+        
+        • Encapsulation
+          - Employee fields (name, salary, level) are private
+          - No public mutable fields; no public setters
+        
+        • Constructor
+          - Employee has constructor: public Employee(String, double, EmployeeLevel)
+          - Validates:
+              - name non-null/non-blank
+              - salary >= 0
+              - level non-null
+            Throws IllegalArgumentException on invalid input (message text not enforced)
+        
+        • API Surface
+          - Getters present: getName(), getSalary(), getLevel()
+          - promote(): advances JUNIOR->MID->SENIOR; if already SENIOR, must throw IllegalStateException
+          - raiseSalary(double): percent > 0; else throw IllegalArgumentException
+          - printRecord(): returns "Employee: {name} | Level: {level} | Salary: {salary}"
+        
+        • Implementation
+          - All methods above must be implemented and must NOT throw UnsupportedOperationException
+        
+        • Demo behavior
+          - Demo.main creates multiple Employee instances with valid inputs
+          - Calls promote() on at least one employee
+          - Calls raiseSalary(positive) on at least one employee
+          - Prints each employee via printRecord()
+          - Any aggregation or extra output is optional
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    ignore_title_keywords:
+      - "wip"
+      - "draft"
+    labels: []
+    drafts: false
+    base_branches: []
+
+pre_merge_checks:
+  title:
+    mode: warning
+    requirements: "Title should be concise and descriptive"
+  description:
+    mode: warning
+  issue_assessment:
+    mode: warning
+  custom_checks:
+    - mode: error
+      name: "Files exist"
+      instructions: >
+        Fail if EmployeeLevel.java, Employee.java, or Demo.java are missing or mislocated.
+    - mode: error
+      name: "Package hygiene"
+      instructions: >
+        Fail if any class in this exercise does not declare 'package nl.blitz.oop.employee;'.
+    - mode: error
+      name: "Constructor validation"
+      instructions: >
+        Fail if Employee(String, double, EmployeeLevel) does not validate inputs and throw
+        IllegalArgumentException for invalid data (blank/null name, salary < 0, or null level).
+    - mode: error
+      name: "Encapsulation"
+      instructions: >
+        Fail if Employee fields are not private, or if any public setters or public mutable fields exist.
+    - mode: error
+      name: "API correctness"
+      instructions: >
+        Fail if promote() does not enforce ordered levels or throwing IllegalStateException when at SENIOR.
+        Fail if raiseSalary(double) does not require percent > 0 and throw IllegalArgumentException otherwise.
+        Fail if printRecord() is missing or returns placeholder exceptions.
+    - mode: error
+      name: "Demo exercises API"
+      instructions: >
+        Fail if Demo.main does not instantiate multiple Employee objects, perform promotions/raises,
+        and print records via printRecord().
+
+tools:
+  github-checks:
+    enabled: true
+    timeout_ms: 90000
+  markdownlint:
+    enabled: true
+  yamllint:
+    enabled: true
+  gitleaks:
+    enabled: true
+  # Optional static analyzers
+  pmd:
+    enabled: true
+  semgrep:
+    enabled: true
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  opt_out: false
+  web_search:
+    enabled: true
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "**/.cursorrules"
+      - "**/CODING_STANDARDS.md"
+
+code_generation:
+  docstrings:
+    language: en-US
+  unit_tests:
+    path_instructions: []
+
