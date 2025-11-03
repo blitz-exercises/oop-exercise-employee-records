@@ -2,7 +2,10 @@
 
 ## Story
 
-Blitz Consulting wants a tiny HR helper to keep employee data clean. Names must be valid, salaries must never go negative, and job level changes must follow rules (you can't "skip" levels or promote past the top). HR needs a simple module to create employees, promote them safely, adjust salary with validation, and print a single-line summary for reports.
+Blitz Consulting wants a tiny HR helper to keep employee data clean. Names must be valid, salaries must 
+never go negative, and job level changes must follow rules (you can't "skip" levels or promote past the top). 
+HR needs a simple module to create employees, promote them safely, adjust salary with validation, and print a 
+single-line summary for reports.
 
 ## Requirements
 
