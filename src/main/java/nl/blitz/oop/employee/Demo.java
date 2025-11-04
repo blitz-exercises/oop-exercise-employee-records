@@ -12,7 +12,22 @@ import java.util.List;
  */
 public class Demo {
     public static void main(String[] args) {
-        throw new UnsupportedOperationException("TODO: implement demo workflow using Employee API");
+        // throw new UnsupportedOperationException("TODO: implement demo workflow using Employee API");
+        Employee employee1 = new Employee("Charles", 50, EmployeeLevel.JUNIOR);
+        Employee employee2 = new Employee("John", 50, EmployeeLevel.MID);
+        Employee employee3 = new Employee("Charles", 50, EmployeeLevel.SENIOR);
+
+        System.out.println(employee2.getName() + "'s level: " + employee2.getLevel());
+        employee2.promote();
+        System.out.println(employee2.getName() + "'s level: " + employee2.getLevel());
+
+        System.out.println(employee1.getName() + "'s salary: " + employee1.getSalary());
+        employee1.raiseSalary(50);
+        System.out.println(employee1.getName() + "'s salary: " + employee1.getSalary());
+
+        System.out.println(employee1.printRecord());
+        System.out.println(employee2.printRecord());
+        System.out.println(employee3.printRecord());
     }
 }
 
