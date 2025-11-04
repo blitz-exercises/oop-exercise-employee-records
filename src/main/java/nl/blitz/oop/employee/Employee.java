@@ -14,7 +14,7 @@ package nl.blitz.oop.employee;
  */
 public class Employee {
     // TODO: keep fields private (name immutable; salary and level change only via methods)
-    private String name;
+    private final String name;
     private double salary;
     private EmployeeLevel level;
 
@@ -28,22 +28,36 @@ public class Employee {
      * - Otherwise assign fields
      */
     public Employee(String name, double salary, EmployeeLevel level) {
-        throw new UnsupportedOperationException("TODO: implement constructor validation and assignments");
+        if(name == null || name.isBlank()){
+            throw new IllegalArgumentException("Name cannot be empty.");
+        }
+
+        if(salary < 0){
+            throw new IllegalArgumentException("Salary must be a positive number.");
+        }
+
+        if(level == null){
+            throw new IllegalArgumentException("Level cannot be null.");
+        }
+
+        this.name = name;
+        this.salary = salary;
+        this.level = level;
     }
 
     // TODO: return employee name
     public String getName() {
-        throw new UnsupportedOperationException("TODO: implement getName()");
+        return name;
     }
 
     // TODO: return current salary
     public double getSalary() {
-        throw new UnsupportedOperationException("TODO: implement getSalary()");
+        return salary;
     }
 
     // TODO: return current level
     public EmployeeLevel getLevel() {
-        throw new UnsupportedOperationException("TODO: implement getLevel()");
+        return level;
     }
 
     /**
@@ -53,7 +67,16 @@ public class Employee {
      * If already SENIOR, throw IllegalStateException
      */
     public void promote() {
-        throw new UnsupportedOperationException("TODO: implement promote()");
+        switch (level) {
+            case JUNIOR:
+                level = EmployeeLevel.MID;
+                break;
+            case MID:
+                level = EmployeeLevel.SENIOR;
+                break;
+            case SENIOR:
+                throw new IllegalStateException("SENIOR is the highest level.");
+        }
     }
 
     /**
@@ -63,7 +86,11 @@ public class Employee {
      * - percent must be > 0; otherwise throw IllegalArgumentException
      */
     public void raiseSalary(double percent) {
-        throw new UnsupportedOperationException("TODO: implement raiseSalary(double)");
+        if(percent <= 0){
+            throw new IllegalArgumentException("Percent must be a positive number.");
+        }
+
+        salary += salary * (percent / 100);
     }
 
     /**
@@ -72,7 +99,7 @@ public class Employee {
      * "Employee: {name} | Level: {level} | Salary: {salary}"
      */
     public String printRecord() {
-        throw new UnsupportedOperationException("TODO: implement printRecord()");
+        return "Employee: " + name + " | Level: " + level + " | Salary: " + salary;
     }
 }
 
